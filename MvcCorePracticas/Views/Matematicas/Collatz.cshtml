@@ -1,0 +1,17 @@
+﻿@model List<int>
+<form method="post">
+    <label>Numero</label>
+    <input type="text" name="num" class="form-control" />
+    <button class="btn btn-info">Collatz</button>
+</form>
+<h1>Collatz:</h1>
+
+@* <h2>@ViewBag.num1 + @ViewBag.num2 = @(ViewBag.num1 + ViewBag.num2)</h2>
+ *@
+@if(Model != null)
+{
+    foreach(int num in Model)
+    {
+        <h2>@num</h2>
+    }
+}
