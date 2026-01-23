@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using MvcCorePracticas.Models;
 
 namespace MvcCorePracticas.Controllers
 {
@@ -68,6 +69,55 @@ namespace MvcCorePracticas.Controllers
 
             }
             return View(collatzArray);
+        }
+
+        [HttpGet]
+        public IActionResult TablaMultiplicar()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public IActionResult TablaMultiplicar(int num)
+        {
+            //List<string> operaciones = new List<string>();
+            //List<int> resultados = new List<int>();
+            //for(int i = 1; i<= 10; i++)
+            //{
+            //    operaciones.Add(num + "* " + i);
+            //    resultados.Add(num * i);
+            //}
+            //ViewBag.operaciones = operaciones;
+            //ViewBag.resultados = resultados;
+
+            //return View();
+            //TablaMultiplicar tabla = new TablaMultiplicar();
+            //tabla.Operaciones = new List<string>();
+            //tabla.Resultados = new List<int>();
+            //for(int i = 1; i<= 10; i++)
+            //{
+            //    tabla.Operaciones.Add(num + "* " + i);
+            //    tabla.Resultados.Add(num * i);
+            //}
+            //ViewBag.operaciones = tabla.Operaciones;
+            //ViewBag.resultados = tabla.Resultados;
+            
+            //return View(tabla);
+            
+            List<ResultadoTabla> filas = new List<ResultadoTabla>();
+            for(int i = 1; i<= 10; i++)
+            {
+                ResultadoTabla res = new ResultadoTabla();
+                res.operacion = (num + "* " + i);
+                res.resultado = num * i;
+                filas.Add(res);
+            }
+           
+            
+            return View(filas);
+
+
+
         }
     }
 }
